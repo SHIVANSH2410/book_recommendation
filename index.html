@@ -1,0 +1,56 @@
+<<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Recommendation Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #chat-container {
+      width: 100%;
+      max-width: 600px;
+      height: 500px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Book Recommendation Assistant</h1>
+  <p>Ask me for book suggestions by genre, mood, or author!</p>
+
+  <!-- Watson Chat will appear as floating button/chat window -->
+  <!-- Embedded Watson Assistant Script -->
+  <script>
+    window.watsonAssistantChatOptions = {
+      integrationID: "243a41e8-3a25-4015-9049-2bb5cd7230a7", // Your integration ID
+      region: "au-syd", // Your region
+      serviceInstanceID: "71f8c9cc-feb1-43b2-b5ec-37b4988eae40", // Your instance ID
+      onLoad: async (instance) => { await instance.render(); }
+    };
+    setTimeout(function(){
+      const t = document.createElement('script');
+      t.src = "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" +
+              (window.watsonAssistantChatOptions.clientVersion || 'latest') +
+              "/WatsonAssistantChatEntry.js";
+      document.head.appendChild(t);
+    });
+  </script>
+</body>
+</html>
+
+
